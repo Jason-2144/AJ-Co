@@ -46,21 +46,21 @@ gsap.registerPlugin(ScrollTrigger);
 
 const ArkStructure = () => {
   const group = useRef<THREE.Group>(null);
-  
+
   // Dual clipping planes for the "blueprint" hover reveal
   const planeSolid = useMemo(() => new THREE.Plane(new THREE.Vector3(0, -1, 0), 0), []);
   const planeWire = useMemo(() => new THREE.Plane(new THREE.Vector3(0, 1, 0), 0), []);
 
   useFrame((state) => {
     if (!group.current) return;
-    
+
     const mouseX = state.pointer.x;
     const mouseY = state.pointer.y;
 
     // Subtle rotation tracking
     group.current.rotation.y = THREE.MathUtils.lerp(group.current.rotation.y, mouseX * 0.3, 0.05);
     group.current.rotation.x = THREE.MathUtils.lerp(group.current.rotation.x, -mouseY * 0.1, 0.05);
-    
+
     // Reveal mechanic: Mouse vertical position controls the split between solid and wireframe
     // Adjusted range to accommodate raised model position
     const targetHeight = mouseY * 6 + 3;
@@ -88,7 +88,7 @@ const ArkStructure = () => {
           <cylinderGeometry args={[2.8, 3.2, 0.8, 6]} />
           <meshStandardMaterial {...matProps} />
         </mesh>
-        
+
         {/* Main Pylons */}
         {[0, 60, 120, 180, 240, 300].map((angle, i) => {
           const rad = (angle * Math.PI) / 180;
@@ -129,7 +129,7 @@ const ArkStructure = () => {
           <coneGeometry args={[1, 2, 6]} />
           <meshStandardMaterial {...matProps} />
         </mesh>
-        
+
         {/* Top Antennae Array */}
         <mesh position={[0, 7.5, 0]}>
           <boxGeometry args={[0.05, 4, 0.05]} />
@@ -172,18 +172,46 @@ const Hero: React.FC = () => {
         }
       });
 
-      // 1. Merge the words together
-      tl.to(leftWordRef.current, {
-        x: '22vw', // Converge to center
-        duration: 1,
-        ease: "power2.inOut"
-      }, 0);
+      // MatchMedia for responsive animations
+      let mm = gsap.matchMedia();
 
-      tl.to(rightWordRef.current, {
-        x: '-22vw', // Converge to center
-        duration: 1,
-        ease: "power2.inOut"
-      }, 0);
+      mm.add("(min-width: 768px)", () => {
+        // Desktop: Horizontal Merge
+        tl.to(leftWordRef.current, {
+          x: '22vw', // Converge to center
+          y: 0,
+          duration: 1,
+          ease: "power2.inOut"
+        }, 0);
+
+        tl.to(rightWordRef.current, {
+          x: '-22vw', // Converge to center
+          y: 0,
+          duration: 1,
+          ease: "power2.inOut"
+        }, 0);
+      });
+
+      mm.add("(max-width: 767px)", () => {
+        // Mobile: Vertical Merge
+        // Words start centrally but we want them to stick to top/bottom initially or move effectively
+        // Since we changed layout to justify-between, they start apart.
+        // We move them towards the center (vertical convergence).
+
+        tl.to(leftWordRef.current, {
+          y: '16vh', // Move down less
+          x: 0,
+          duration: 1,
+          ease: "power2.inOut"
+        }, 0);
+
+        tl.to(rightWordRef.current, {
+          y: '-16vh', // Move up less
+          x: 0,
+          duration: 1,
+          ease: "power2.inOut"
+        }, 0);
+      });
 
       // 2. Travel phase (The pinned state handles this, but we can add minor effects)
       tl.to([leftWordRef.current, rightWordRef.current], {
@@ -198,7 +226,7 @@ const Hero: React.FC = () => {
         filter: 'blur(30px)',
         duration: 1,
         ease: "expo.in"
-      }, 1.5);
+      }, 0.9);
 
       tl.to(sceneRef.current, {
         y: '-80vh',
@@ -206,7 +234,7 @@ const Hero: React.FC = () => {
         scale: 0.7,
         duration: 1,
         ease: "expo.in"
-      }, 1.5);
+      }, 0.9);
 
       // Fade out secondary elements early
       tl.to('.hero-meta', {
@@ -222,24 +250,24 @@ const Hero: React.FC = () => {
 
   return (
     <section ref={containerRef} className="relative h-screen w-full bg-bg overflow-hidden flex flex-col items-center justify-center">
-      
+
       {/* 3D Core - Centered and Slightly Zoomed Out */}
       <div ref={sceneRef} className="absolute inset-0 z-0">
-        <Canvas 
-          shadows 
-          dpr={[1, 2]} 
+        <Canvas
+          shadows
+          dpr={[1, 2]}
           gl={{ localClippingEnabled: true, antialias: true, stencil: true }}
         >
           {/* Zoomed out position (increased Z) and adjusted height (Y) to frame the raised model */}
           <PerspectiveCamera makeDefault position={[0, 4, 30]} fov={25} />
-          
+
           <ambientLight intensity={0.5} />
           <spotLight position={[30, 30, 30]} angle={0.25} penumbra={1} intensity={600} color="#00ff7f" castShadow />
           <pointLight position={[-15, 15, -10]} intensity={200} color="#ffffff" />
-          
+
           <Suspense fallback={null}>
             <Environment preset="night" />
-            
+
             <Float speed={1.2} rotationIntensity={0.1} floatIntensity={0.2}>
               {/* Raised the model position from -4 to -1 for better visibility */}
               <group position={[0, -1, 0]}>
@@ -248,40 +276,40 @@ const Hero: React.FC = () => {
             </Float>
 
             {/* Grid lowered to match the visual floor relative to the new model position if needed, keeping it low for depth */}
-            <Grid 
+            <Grid
               position={[0, -5, 0]}
-              args={[50, 50]} 
-              cellSize={0.5} 
-              cellThickness={0.5} 
-              cellColor="#1a1a1a" 
-              sectionSize={2.5} 
-              sectionThickness={1.2} 
-              sectionColor="#00ff7f" 
-              fadeDistance={50} 
-              infiniteGrid 
+              args={[50, 50]}
+              cellSize={0.5}
+              cellThickness={0.5}
+              cellColor="#1a1a1a"
+              sectionSize={2.5}
+              sectionThickness={1.2}
+              sectionColor="#00ff7f"
+              fadeDistance={50}
+              infiniteGrid
             />
 
-            <ContactShadows 
-              position={[0, -5, 0]} 
-              opacity={0.6} 
-              scale={35} 
-              blur={3} 
-              far={8} 
+            <ContactShadows
+              position={[0, -5, 0]}
+              opacity={0.6}
+              scale={35}
+              blur={3}
+              far={8}
             />
           </Suspense>
         </Canvas>
       </div>
 
       {/* Hero Typography - Split Layer */}
-      <div ref={wordsWrapRef} className="absolute inset-0 z-10 flex items-center justify-between px-10 md:px-24 pointer-events-none">
-        <div ref={leftWordRef} className="w-full md:w-auto text-center md:text-left flex-shrink-0">
-          <h1 className="text-7xl md:text-[12vw] font-black tracking-tighter text-white leading-none mix-blend-difference drop-shadow-[0_25px_25px_rgba(0,0,0,0.5)]">
+      <div ref={wordsWrapRef} className="absolute inset-0 z-10 flex flex-col md:flex-row items-center justify-between px-10 md:px-24 pointer-events-none pb-32 md:pb-0">
+        <div ref={leftWordRef} className="w-full md:w-auto text-center md:text-left flex-shrink-0 pt-20 md:pt-0">
+          <h1 className="text-6xl md:text-[12vw] font-black tracking-tighter text-white leading-none mix-blend-difference drop-shadow-[0_25px_25px_rgba(0,0,0,0.5)]">
             HYBRID
           </h1>
         </div>
 
         <div ref={rightWordRef} className="w-full md:w-auto text-center md:text-right flex-shrink-0">
-          <h1 className="text-7xl md:text-[12vw] font-black tracking-tighter text-white leading-none mix-blend-difference drop-shadow-[0_25px_25px_rgba(0,0,0,0.5)]">
+          <h1 className="text-6xl md:text-[12vw] font-black tracking-tighter text-white leading-none mix-blend-difference drop-shadow-[0_25px_25px_rgba(0,0,0,0.5)]">
             ARKS
           </h1>
         </div>
@@ -299,7 +327,7 @@ const Hero: React.FC = () => {
             <span className="text-[10px] font-bold uppercase tracking-[0.4em] text-app-primary/60">Years Exp.</span>
           </div>
         </div>
-        
+
         <div className="hidden md:block text-right">
           <p className="text-text-secondary text-sm md:text-lg max-w-[320px] leading-relaxed">
             High-performance technical <span className="text-white">infrastructure</span> paired with ultra-premium digital <span className="text-app-primary">aesthetics</span>.

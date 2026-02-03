@@ -17,40 +17,51 @@ const HomeView: React.FC<HomeViewProps> = ({ onNavigate }) => {
   const [hoveredProject, setHoveredProject] = useState<string | null>(null);
   const cursorImageRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
-    // Reveal words animation for Philosophy
-    gsap.utils.toArray('.philosophy-word').forEach((word: any) => {
-      gsap.from(word, {
-        scrollTrigger: {
-          trigger: word,
-          start: "top 90%",
-          toggleActions: "play none none reverse"
-        },
-        y: 20,
-        opacity: 0,
-        filter: "blur(10px)",
-        duration: 0.8,
-        ease: "power3.out"
-      });
-    });
+  const containerRef = useRef<HTMLDivElement>(null);
 
-    // Cursor image movement
-    const onMouseMove = (e: MouseEvent) => {
-      if (cursorImageRef.current) {
-        gsap.to(cursorImageRef.current, {
-          x: e.clientX,
-          y: e.clientY,
-          duration: 0.4,
-          ease: "power2.out"
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      // Reveal words animation for Philosophy
+      const words = gsap.utils.toArray('.philosophy-word');
+      words.forEach((word: any) => {
+        gsap.from(word, {
+          scrollTrigger: {
+            trigger: word,
+            start: "top 90%",
+            toggleActions: "play none none reverse"
+          },
+          y: 20,
+          opacity: 0,
+          filter: "blur(10px)",
+          duration: 0.8,
+          ease: "power3.out"
         });
-      }
-    };
-    window.addEventListener('mousemove', onMouseMove);
-    return () => window.removeEventListener('mousemove', onMouseMove);
+      });
+
+      // Cursor image movement
+      const onMouseMove = (e: MouseEvent) => {
+        if (cursorImageRef.current) {
+          gsap.to(cursorImageRef.current, {
+            x: e.clientX,
+            y: e.clientY,
+            duration: 0.4,
+            ease: "power2.out",
+            overwrite: true
+          });
+        }
+      };
+
+      window.addEventListener('mousemove', onMouseMove);
+
+      // Return cleanup function for the event listener specifically
+      return () => window.removeEventListener('mousemove', onMouseMove);
+    }, containerRef); // Scope to container
+
+    return () => ctx.revert(); // Cleanup GSAP animations
   }, []);
 
   return (
-    <div className="w-full">
+    <div ref={containerRef} className="w-full">
       <Hero />
 
       {/* Services Section (Home style: Row list) */}
@@ -58,8 +69,8 @@ const HomeView: React.FC<HomeViewProps> = ({ onNavigate }) => {
         <h2 className="text-xs font-bold uppercase tracking-[0.3em] text-text-secondary mb-12">Capabilities</h2>
         <div className="flex flex-col">
           {SERVICES_LIST.map((service, i) => (
-            <div 
-              key={i} 
+            <div
+              key={i}
               onClick={() => onNavigate?.('services')}
               className="group py-12 border-b border-white/5 flex flex-col md:flex-row justify-between items-start md:items-center hover-trigger cursor-pointer transition-colors hover:text-app-primary"
             >
@@ -89,28 +100,28 @@ const HomeView: React.FC<HomeViewProps> = ({ onNavigate }) => {
       {/* Work Section (Home style: Floating Reveal) */}
       <section className="py-32 px-12 relative overflow-hidden bg-bg z-10">
         <h2 className="text-xs font-bold uppercase tracking-[0.3em] text-text-secondary mb-12">Featured Works</h2>
-        
+
         {/* Floating cursor preview */}
-        <div 
+        <div
           ref={cursorImageRef}
           className="fixed top-0 left-0 w-80 h-48 pointer-events-none z-50 overflow-hidden transition-opacity duration-300"
-          style={{ 
+          style={{
             opacity: hoveredProject ? 1 : 0,
-            transform: 'translate(40px, -50%)' 
+            transform: 'translate(40px, -50%)'
           }}
         >
           {PROJECTS.map(p => (
-            <img 
+            <img
               key={p.id}
-              src={p.image} 
-              className={`absolute inset-0 w-full h-full object-cover grayscale brightness-50 transition-opacity duration-300 ${hoveredProject === p.id ? 'opacity-100' : 'opacity-0'}`} 
+              src={p.image}
+              className={`absolute inset-0 w-full h-full object-cover grayscale brightness-50 transition-opacity duration-300 ${hoveredProject === p.id ? 'opacity-100' : 'opacity-0'}`}
             />
           ))}
         </div>
 
         <div className="flex flex-col">
           {PROJECTS.map((project) => (
-            <div 
+            <div
               key={project.id}
               onMouseEnter={() => setHoveredProject(project.id)}
               onMouseLeave={() => setHoveredProject(null)}
