@@ -1,0 +1,65 @@
+/* Fullscreen loader container - SCRICT SCOPING APPLIED */
+#loader {
+  position: fixed;
+  inset: 0;
+  background: #0b0b0b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+/* Loader exit state - Mandatory pointer-events: none */
+#loader.loader-exit {
+  animation: fadeOut 0.6s ease forwards;
+}
+
+/* Logo text - Scoped to #loader */
+#loader .logo {
+  font-size: clamp(3rem, 8vw, 7rem);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  position: relative;
+  font-family: 'Montserrat', sans-serif;
+  margin: 0;
+  line-height: 1;
+}
+
+/* Base faded text - Scoped to #loader */
+#loader .logo span {
+  color: rgba(255, 255, 255, 0.25);
+  position: relative;
+  display: inline-block;
+}
+
+/* White fill layer - Scoped to #loader */
+#loader .logo span::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  color: #ffffff;
+  width: 0%;
+  overflow: hidden;
+  white-space: nowrap;
+  animation: fillText 1.8s ease forwards;
+}
+
+/* Left to right fill animation */
+@keyframes fillText {
+  from {
+    width: 0%;
+  }
+
+  to {
+    width: 100%;
+  }
+}
+
+/* Fade-out animation */
+@keyframes fadeOut {
+  to {
+    opacity: 0;
+    pointer-events: none;
+    /* Critical fix */
+  }
+}

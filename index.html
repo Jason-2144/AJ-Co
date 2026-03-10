@@ -1,80 +1,91 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Hybrid Arks | Aesthetic Functionality</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-      tailwind.config = {
-        theme: {
-          extend: {
-            colors: {
-              bg: '#0a0a0a',
-              'text-main': '#f2f2f2',
-              'text-secondary': '#888888',
-              'app-primary': '#00ff7f',
-              'app-secondary': '#7f5af0',
-              'app-third': '#00b8d9',
-            },
-            fontFamily: {
-              sans: ['Montserrat', 'sans-serif'],
-            },
-            backgroundImage: {
-              'gradient-primary': 'linear-gradient(to right, #00ff7f, #00b8d9)',
-            }
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AJ & Co. | Aesthetic Functionality</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap"
+    rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            bg: '#0a0a0a',
+            'text-main': '#f2f2f2',
+            'text-secondary': '#888888',
+            'app-primary': '#00ff7f',
+            'app-secondary': '#7f5af0',
+            'app-third': '#00b8d9',
+          },
+          fontFamily: {
+            sans: ['Montserrat', 'sans-serif'],
+          },
+          backgroundImage: {
+            'gradient-primary': 'linear-gradient(to right, #00ff7f, #00b8d9)',
           }
         }
       }
-    </script>
-    <style>
-      body {
-        background-color: #0a0a0a;
-        color: #f2f2f2;
-        overflow-x: hidden;
-        cursor: none; /* Hide default cursor for custom one */
-      }
-      
-      /* Noise Overlay */
-      .noise::before {
-        content: "";
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 100vw;
-        height: 100vh;
-        z-index: 9999;
-        pointer-events: none;
-        opacity: 0.05;
-        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3BaseFilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/baseFilter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
-      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #0a0a0a;
+      color: #f2f2f2;
+      overflow-x: hidden;
+      cursor: none;
+      /* Hide default cursor for custom one */
+    }
 
-      .no-scroll {
-        overflow: hidden;
-        height: 100vh;
-      }
-      
-      .perspective-1000 {
-        perspective: 1000px;
-      }
+    /* Noise Overlay */
+    .noise::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 9999;
+      pointer-events: none;
+      opacity: 0.05;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3BaseFilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/baseFilter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
 
-      /* Transitions */
-      .view-transition {
-        transition: opacity 0.6s ease, filter 0.6s ease;
-      }
-      .view-exit {
-        opacity: 0;
-        filter: blur(20px);
-      }
-    </style>
+    .no-scroll {
+      overflow: hidden;
+      height: 100vh;
+    }
+
+    .perspective-1000 {
+      perspective: 1000px;
+    }
+
+    /* Transitions */
+    .view-transition {
+      transition: opacity 0.6s ease, filter 0.6s ease;
+    }
+
+    .view-exit {
+      opacity: 0;
+      filter: blur(20px);
+    }
+  </style>
   <link rel="stylesheet" href="/index.css">
+  <link rel="stylesheet" href="/loader.css">
 </head>
-  <body class="noise">
-    <div id="root"></div>
-    <script type="importmap">
+
+<body class="noise">
+  <div id="loader">
+    <h1 class="logo">
+      <span data-text="AJ & Co.">AJ & Co.</span>
+    </h1>
+  </div>
+  <div id="root"></div>
+  <script type="importmap">
     {
       "imports": {
         "react-dom/": "https://esm.sh/react-dom@^19.2.4/",
@@ -91,5 +102,20 @@
     }
     </script>
   <script type="module" src="/index.tsx"></script>
+  <script>
+    window.addEventListener("load", () => {
+      const loader = document.getElementById("loader");
+      if (!loader) return;
+
+      setTimeout(() => {
+        loader.classList.add("loader-exit");
+
+        setTimeout(() => {
+          loader.remove(); // MUST be removed from DOM
+        }, 700);
+      }, 1800);
+    });
+  </script>
 </body>
+
 </html>

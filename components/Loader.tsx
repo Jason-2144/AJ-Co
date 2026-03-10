@@ -25,44 +25,44 @@ const Loader: React.FC<LoaderProps> = ({ onComplete }) => {
     });
 
     // Animation similar to the reference site
-    // Assuming "HYBRID" and "ARKS" split or just H A characters
-    
+    // Animate split text or characters
+
     // Initial state
     gsap.set(textRef.current, { clipPath: 'inset(0 100% 0 0)' });
-    
+
     // Animate text reveal
     tl.to(textRef.current, {
       clipPath: 'inset(0 0% 0 0)',
       duration: 1.5,
       ease: "power3.inOut"
     })
-    .to(textRef.current, {
-      clipPath: 'inset(0 0% 0 0)', // Stay visible for a moment
-      duration: 0.5
-    });
+      .to(textRef.current, {
+        clipPath: 'inset(0 0% 0 0)', // Stay visible for a moment
+        duration: 0.5
+      });
 
   }, [onComplete]);
 
   return (
-    <div 
+    <div
       ref={containerRef}
       className="fixed inset-0 z-50 flex items-center justify-center bg-bg"
     >
       <div className="relative overflow-hidden">
         {/* Background Ghost Text */}
-        <h1 
+        <h1
           ref={bgTextRef}
           className="text-8xl md:text-[200px] font-bold text-text-secondary opacity-20 select-none tracking-tighter"
         >
-          HA
+          AJ
         </h1>
-        
+
         {/* Foreground Animated Text */}
-        <h1 
+        <h1
           ref={textRef}
           className="absolute top-0 left-0 text-8xl md:text-[200px] font-bold text-text-main select-none tracking-tighter"
         >
-          HA
+          AJ
         </h1>
       </div>
     </div>

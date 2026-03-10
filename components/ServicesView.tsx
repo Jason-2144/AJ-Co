@@ -7,13 +7,27 @@ const icons: Record<string, any> = { PenTool, Globe, Search, Zap, Code, BarChart
 
 const ServicesView: React.FC = () => {
   useEffect(() => {
-    gsap.from('.service-card', {
-      y: 100,
-      opacity: 0,
-      stagger: 0.1,
-      duration: 1,
-      ease: 'power4.out'
+    // Using gsap.context for proper React cleanup and scoping
+    const ctx = gsap.context(() => {
+      // Force initial state then animate to final state
+      gsap.fromTo('.service-card',
+        {
+          y: 100,
+          opacity: 0,
+          visibility: 'visible' // Ensure it's not hidden by global styles
+        },
+        {
+          y: 0,
+          opacity: 1,
+          stagger: 0.1,
+          duration: 1,
+          ease: 'power4.out',
+          clearProps: 'opacity,transform,visibility' // Clean up inline styles after animation
+        }
+      );
     });
+
+    return () => ctx.revert();
   }, []);
 
   // Simulating 6 detailed cards as described
@@ -43,9 +57,9 @@ const ServicesView: React.FC = () => {
     <div className="min-h-screen pt-32 pb-20 px-12">
       <div className="max-w-6xl mx-auto">
         <h1 className="text-6xl md:text-[10vw] font-black tracking-tighter mb-20 leading-[0.9]">
-          FULL SPECTRUM<br/><span className="text-app-primary">CAPABILITIES.</span>
+          FULL SPECTRUM<br /><span className="text-app-primary">CAPABILITIES.</span>
         </h1>
-        
+
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {extendedServices.map((service, i) => {
             const Icon = icons[service.iconName] || Zap;

@@ -14,7 +14,7 @@ const Navbar: React.FC<NavbarProps> = ({ currentView, onNavigate }) => {
 
   const toggleMenu = () => {
     if (!isOpen) {
-      gsap.fromTo('.menu-item', 
+      gsap.fromTo('.menu-item',
         { y: 50, opacity: 0 },
         { y: 0, opacity: 1, stagger: 0.1, duration: 0.6, ease: 'power3.out', delay: 0.2 }
       );
@@ -30,14 +30,14 @@ const Navbar: React.FC<NavbarProps> = ({ currentView, onNavigate }) => {
   return (
     <>
       <nav className="fixed top-0 left-0 w-full p-8 flex justify-between items-center z-[100] mix-blend-difference">
-        <div 
+        <div
           className="text-white font-black tracking-tighter text-xl cursor-pointer hover-trigger"
           onClick={() => onNavigate('home')}
         >
-          HYBRID ARKS
+          AJ & Co.
         </div>
 
-        <button 
+        <button
           onClick={toggleMenu}
           className="text-white flex items-center gap-4 group hover-trigger"
         >
@@ -60,27 +60,27 @@ const Navbar: React.FC<NavbarProps> = ({ currentView, onNavigate }) => {
             </button>
           ))}
         </div>
-        
+
         <div className="absolute bottom-12 w-full px-12 flex justify-between text-xs font-bold uppercase tracking-widest text-text-secondary">
           <div className="flex gap-8">
-            <a 
-              href="https://www.instagram.com/hybridarks.digital?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" 
-              target="_blank" 
-              rel="noopener noreferrer" 
+            <a
+              href="https://www.instagram.com/hybridarks.digital?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw=="
+              target="_blank"
+              rel="noopener noreferrer"
               className="hover:text-white transition-colors"
             >
               Instagram
             </a>
-            <a 
-              href="https://www.linkedin.com/company/hybrid-arks-digital/" 
-              target="_blank" 
-              rel="noopener noreferrer" 
+            <a
+              href="https://www.linkedin.com/company/hybrid-arks-digital/"
+              target="_blank"
+              rel="noopener noreferrer"
               className="hover:text-white transition-colors"
             >
               LinkedIn
             </a>
           </div>
-          <a href="mailto:hybridarks@gmail.com" className="hover:text-white transition-colors">hybridarks@gmail.com</a>
+          <a href="mailto:ajandco@gmail.com" className="hover:text-white transition-colors">ajandco@gmail.com</a>
         </div>
       </div>
     </>

@@ -178,14 +178,14 @@ const Hero: React.FC = () => {
       mm.add("(min-width: 768px)", () => {
         // Desktop: Horizontal Merge
         tl.to(leftWordRef.current, {
-          x: '22vw', // Converge to center
+          x: '20vw', // Adjusted to 20vw
           y: 0,
           duration: 1,
           ease: "power2.inOut"
         }, 0);
 
         tl.to(rightWordRef.current, {
-          x: '-22vw', // Converge to center
+          x: '-20vw', // Adjusted to 20vw
           y: 0,
           duration: 1,
           ease: "power2.inOut"
@@ -304,13 +304,13 @@ const Hero: React.FC = () => {
       <div ref={wordsWrapRef} className="absolute inset-0 z-10 flex flex-col md:flex-row items-center justify-between px-10 md:px-24 pointer-events-none pb-32 md:pb-0">
         <div ref={leftWordRef} className="w-full md:w-auto text-center md:text-left flex-shrink-0 pt-20 md:pt-0">
           <h1 className="text-6xl md:text-[12vw] font-black tracking-tighter text-white leading-none mix-blend-difference drop-shadow-[0_25px_25px_rgba(0,0,0,0.5)]">
-            HYBRID
+            AJ &
           </h1>
         </div>
 
         <div ref={rightWordRef} className="w-full md:w-auto text-center md:text-right flex-shrink-0">
           <h1 className="text-6xl md:text-[12vw] font-black tracking-tighter text-white leading-none mix-blend-difference drop-shadow-[0_25px_25px_rgba(0,0,0,0.5)]">
-            ARKS
+            Co.
           </h1>
         </div>
       </div>
@@ -319,7 +319,7 @@ const Hero: React.FC = () => {
       <div className="hero-meta absolute bottom-16 left-0 w-full px-12 md:px-24 flex justify-between items-end z-20 pointer-events-none">
         <div className="flex flex-col gap-2">
           <div className="flex items-baseline gap-4">
-            <span className="text-4xl md:text-7xl font-black text-white tracking-tighter">10</span>
+            <span className="text-4xl md:text-7xl font-black text-white tracking-tighter">10+</span>
             <span className="text-[10px] font-bold uppercase tracking-[0.4em] text-app-primary/60">Projects</span>
           </div>
           <div className="flex items-baseline gap-4">
